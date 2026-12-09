@@ -69,12 +69,13 @@ nav a:hover,
     font-size: 22px;
 }
 .hero {
-    height: 100svh;
-    min-height: 760px;
-    max-height: 1050px;
+    height: auto;
+    min-height: max(100svh, 820px);
+    max-height: none;
     position: relative;
     overflow: hidden;
     padding: 160px 10vw 100px;
+    padding-bottom: 120px;
     display: flex;
     align-items: center;
     background: radial-gradient(ellipse at 75% 48%, #1b2b3c 0, #111923 28%, #090b0f 65%);
@@ -729,10 +730,6 @@ footer > a:nth-child(3) {
     }
     .hero {
         padding-left: 7vw;
-        height: auto;
-        min-height: max(100svh, 820px);
-        max-height: none;
-        padding-bottom: 120px;
     }
     .visual {
         right: -10%;
@@ -770,11 +767,10 @@ footer > a:nth-child(3) {
         display: block;
     }
     .hero {
-        min-height: max(100svh, 850px);
+        min-height: px;
         max-height: none;
         height: auto;
         padding: 145px 7vw 100px;
-        padding-bottom: 125px;
         align-items: flex-start;
     }
     .hero h1 {
@@ -798,7 +794,6 @@ footer > a:nth-child(3) {
         left: 7vw;
         right: 7vw;
         font-size: 7px;
-        bottom: 22px;
     }
     .foot span:nth-child(2) {
         display: none;
