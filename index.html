@@ -11,6 +11,15 @@
             href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
             rel="stylesheet" />
         <link rel="stylesheet" href="style.css" />
+
+        <script type="importmap">
+            {
+                "imports": {
+                    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+                }
+            }
+        </script>
     </head>
     <body>
         <div class="progress" id="progress"></div>
@@ -28,7 +37,7 @@
                 <div class="hero-copy reveal">
                     <p class="micro"><i></i> ÉTUDIANT INGÉNIEUR · DÉVELOPPEMENT INFORMATIQUE</p>
                     <p class="over">PORTFOLIO — 2026</p>
-                    <h1>Le code<br />comme <em>terrain</em><br />d'exploration.</h1>
+                    <h1>Le code<br />comme <em>terrain</em><br />d'exploration</h1>
                     <p class="lead">
                         Je suis Camil Duvrac. Je conçois, j'expérimente et je développe des expériences numériques à la
                         croisée du web, de la technique et de la créativité.
@@ -164,7 +173,7 @@
                         <p class="label">04 — PROJETS</p>
                         <h2>La pratique<br /><span>avant tout.</span></h2>
                     </div>
-                    <p class="side">Des terrains d'expérimentation.<br />À enrichir avec tes réalisations.</p>
+                    <p class="side">Des terrains d'expérimentation.<br /></p>
                 </div>
                 <div class="workgrid">
                     <article class="workcard reveal">
@@ -183,15 +192,14 @@
                     </article>
                     <article class="workcard reveal">
                         <div class="art three">
-                            <div class="cube"></div>
+                            <div id="terrain-preview">
+                                <div class="preview-caption">VERSION EXAGÉRÉE POUR DÉMONSTRATION</div>
+                            </div>
                             <b>02</b>
                         </div>
-                        <p class="label">CONCEPTION & FABRICATION</p>
-                        <h3>Objets & prototypes</h3>
-                        <p>
-                            Ajoute tes créations issues de la modélisation, de l'impression 3D, de la découpe laser ou
-                            de l'électronique.
-                        </p>
+                        <p class="label">MANIPULATION 3D</p>
+                        <h3>Modélisation &amp; Calcul spatial</h3>
+                        <p>Génération procédurale de terrain avec partition de chunks par Ternary Geometry&nbsp; Clipmaps</p>
                     </article>
                     <article class="workcard reveal">
                         <div class="art code">
@@ -221,8 +229,27 @@
             <section class="light maker">
                 <div class="makerart reveal">
                     <div class="maker-ring"></div>
-                    <b>MAKE<br /><span>IT</span><br />REAL.</b><small>49° 02' N / 2° 04' E</small>
+                    <div class="maker-stamp">LABBOITE <span>·</span> FABLAB</div>
+
+                    <div class="maker-card-title">
+                        <span class="maker-kicker">FROM IDEA TO OBJECT</span>
+                        <b>MAKE<br /><span>IT</span><br />REAL.</b>
+                    </div>
+
+                    <div class="maker-coordinates">
+                        <span>49° 02' N / 2° 04' E</span>
+                        <span>EST. 2017</span>
+                    </div>
+
+                    <div class="maker-card-bottom">
+                        <span>IMAGINER</span>
+                        <i>→</i>
+                        <span>FABRIQUER</span>
+                        <i>→</i>
+                        <span>APPRENDRE</span>
+                    </div>
                 </div>
+
                 <div class="makercopy reveal">
                     <p class="label">05 — L'ESPRIT MAKER</p>
                     <h2>Apprendre<br />en <span>faisant.</span></h2>
@@ -236,22 +263,43 @@
                     </div>
                 </div>
             </section>
+
             <section class="light about section" id="about">
+                <!-- Titre sur toute la largeur -->
                 <p class="label reveal">06 — AU-DELÀ DU CODE</p>
-                <div class="reveal">
-                    <h2>La curiosité<br />ne s'arrête pas<br /><span>à l'écran.</span></h2>
-                    <p>
-                        J'aime le dessin, la programmation et les activités qui demandent précision et engagement. Le
-                        judo compétitif m'a notamment appris la discipline et la persévérance. Les voyages à Chicago,
-                        Londres, Vienne et Prague nourrissent aussi mon ouverture et ma curiosité.
-                    </p>
-                    <div class="facts">
-                        <div><b>C1</b><small>Anglais — compréhension</small></div>
-                        <div><b>B2</b><small>Anglais — expression</small></div>
-                        <div><b>A2</b><small>Allemand</small></div>
+
+                <!-- Deux colonnes -->
+                <div class="about-layout">
+                    <!-- Colonne gauche -->
+                    <div class="judo-visual reveal">
+                        <div class="sunrise"></div>
+
+                        <img src="judoka-Photoroom.png" alt="Deux judokas se saluant" class="judoka-image" />
+                    </div>
+
+                    <!-- Colonne droite -->
+                    <div class="judo-content reveal">
+                        <h2>
+                            La curiosité<br />
+                            ne s'arrête pas<br />
+                            <span>à l'écran.</span>
+                        </h2>
+
+                        <p>
+                            J'aime le dessin, la programmation et les activités qui demandent précision et engagement.
+                            Le judo compétitif m'a notamment appris la discipline et la persévérance. Les voyages à
+                            Chicago, Londres, Vienne et Prague nourrissent aussi mon ouverture et ma curiosité.
+                        </p>
+
+                        <div class="facts">
+                            <div><b>C1</b><small>Anglais — compréhension</small></div>
+                            <div><b>B2</b><small>Anglais — expression</small></div>
+                            <div><b>A2</b><small>Allemand</small></div>
+                        </div>
                     </div>
                 </div>
             </section>
+
             <section class="dark contact section" id="contact">
                 <p class="label reveal">07 — CONTACT</p>
                 <h2 class="reveal">Et si on<br /><span>construisait la suite ?</span></h2>
@@ -265,9 +313,10 @@
         </main>
         <footer>
             <a class="logo" href="#home">CD<span>✳</span></a
-            ><small>© 2026 CAMIL DUVRAC — FAIT AVEC CURIOSITÉ.</small
-            ><a href="mailto:camil.duvrac@gmail.com">CAMIL.DUVRAC@GMAIL.COM ↗</a><a href="#home">RETOUR EN HAUT ↑</a>
+            ><small>© 2026 CAMIL DUVRAC — FAIT AVEC AUDACE.</small
+            ><a href="mailto:camil.duvrac@gmail.com">camil.duvrac@gmail.com ↗</a><a href="#home">RETOUR EN HAUT ↑</a>
         </footer>
         <script src="script.js"></script>
+        <script type="module" src="terrain-preview.js"></script>
     </body>
 </html>
