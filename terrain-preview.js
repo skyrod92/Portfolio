@@ -186,19 +186,89 @@ if (!container) {
     resizeObserver.observe(container);
 
     // Animation
+
+    // Animation uniquement lorsque le terrain est visible
     const clock = new THREE.Clock();
 
-    function animate() {
-        requestAnimationFrame(animate);
+    let animationFrame = null;
+    let isVisible = false;
+    let isPageVisible = !document.hidden;
 
-        const delta = clock.getDelta();
+    function animate() {
+        animationFrame = null;
+
+        if (!isVisible || !isPageVisible) return;
+
+        const delta = Math.min(clock.getDelta(), 0.05);
 
         if (terrain) {
             terrain.rotation.y += 0.09 * delta;
         }
 
         renderer.render(scene, camera);
+
+        animationFrame = requestAnimationFrame(animate);
     }
 
-    animate();
+    function startAnimation() {
+        if (!isVisible || !isPageVisible || animationFrame !== null) return;
+
+        clock.start();
+        animationFrame = requestAnimationFrame(animate);
+    }
+
+    function stopAnimation() {
+        if (animationFrame !== null) {
+            cancelAnimationFrame(animationFrame);
+            animationFrame = null;
+        }
+
+        clock.stop();
+    }
+
+    // Détection de visibilité dans la fenêtre
+    const visibilityObserver = new IntersectionObserver(
+        (entries) => {
+            isVisible = entries[0].isIntersecting;
+
+            if (isVisible && isPageVisible) {
+                startAnimation();
+            } else {
+                stopAnimation();
+            }
+        },
+        {
+            threshold: 0
+        }
+    );
+
+    visibilityObserver.observe(container);
+
+    // Arrêt lorsque l'onglet est masqué
+    document.addEventListener("visibilitychange", () => {
+        isPageVisible = !document.hidden;
+
+        if (isVisible && isPageVisible) {
+            startAnimation();
+        } else {
+            stopAnimation();
+        }
+    });
+
+    // Premier rendu uniquement si visible
+    if (container.getBoundingClientRect().bottom > 0 && container.getBoundingClientRect().top < window.innerHeight) {
+        isVisible = true;
+        startAnimation();
+    }
+
+    // Nettoyage
+    window.addEventListener(
+        "pagehide",
+        () => {
+            stopAnimation();
+            visibilityObserver.disconnect();
+            resizeObserver.disconnect();
+        },
+        { once: true }
+    );
 }

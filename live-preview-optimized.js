@@ -4,7 +4,6 @@ const liveCanvas = document.getElementById("live-screen");
 if (liveCanvas && window.html2canvas) {
     const liveContext = liveCanvas.getContext("2d");
 
-    // Deux canvas tampons
     const bufferA = document.createElement("canvas");
     const bufferB = document.createElement("canvas");
 
@@ -12,12 +11,40 @@ if (liveCanvas && window.html2canvas) {
     const contextB = bufferB.getContext("2d");
 
     const MAX_LEVELS = 3;
+    const CAPTURE_SCALE = 0.3;
+    const REFRESH_RATE = 100;
 
     let capturing = false;
     let previewTimer = null;
+    let isVisible = false;
+    let destroyed = false;
+
+    let canvasWidth = 0;
+    let canvasHeight = 0;
+
+    function resizeBuffers(width, height) {
+        if (canvasWidth === width && canvasHeight === height) return;
+
+        canvasWidth = width;
+        canvasHeight = height;
+
+        bufferA.width = width;
+        bufferA.height = height;
+
+        bufferB.width = width;
+        bufferB.height = height;
+
+        liveCanvas.width = width;
+        liveCanvas.height = height;
+    }
 
     async function updateLivePreview() {
-        if (capturing) return;
+        if (
+            capturing ||
+            !isVisible ||
+            document.hidden ||
+            destroyed
+        ) return;
 
         capturing = true;
 
@@ -25,38 +52,36 @@ if (liveCanvas && window.html2canvas) {
             const width = window.innerWidth;
             const height = window.innerHeight;
 
-            const screenshot = await html2canvas(document.body, {
-                x: 0,
-                y: window.scrollY,
-                width: width,
-                height: height,
-                windowWidth: width,
-                windowHeight: height,
-                scrollX: 0,
-                scrollY: 0,
-                scale: 0.4,
-                backgroundColor: null,
-                useCORS: true,
-                logging: false,
-                ignoreElements: (element) =>
-                    element.id === "live-screen"
-            });
-
             const targetWidth = liveCanvas.clientWidth;
             const targetHeight = liveCanvas.clientHeight;
 
             if (!targetWidth || !targetHeight) return;
 
-            const canvasWidth = targetWidth * 2;
-            const canvasHeight = targetHeight * 2;
+            const outputWidth = Math.round(targetWidth * 2);
+            const outputHeight = Math.round(targetHeight * 2);
 
-            // Dimensionner les tampons
-            bufferA.width = canvasWidth;
-            bufferA.height = canvasHeight;
-            bufferB.width = canvasWidth;
-            bufferB.height = canvasHeight;
+            resizeBuffers(outputWidth, outputHeight);
 
-            // Capture initiale
+            const screenshot = await html2canvas(document.body, {
+                x: 0,
+                y: window.scrollY,
+                width,
+                height,
+                windowWidth: width,
+                windowHeight: height,
+                scrollX: 0,
+                scrollY: 0,
+                scale: CAPTURE_SCALE,
+                backgroundColor: null,
+                useCORS: true,
+                logging: false,
+                ignoreElements: element =>
+                    element.id === "live-screen"
+            });
+
+            // La carte a pu devenir invisible pendant la capture.
+            if (!isVisible || document.hidden || destroyed) return;
+
             contextA.clearRect(0, 0, canvasWidth, canvasHeight);
 
             contextA.drawImage(
@@ -66,7 +91,6 @@ if (liveCanvas && window.html2canvas) {
                 canvasHeight
             );
 
-            // Ajouter le rendu Three.js
             const threeCanvas = document.querySelector(
                 "#terrain-preview canvas"
             );
@@ -83,7 +107,6 @@ if (liveCanvas && window.html2canvas) {
                 );
             }
 
-            // Position réelle de la miniature dans la page
             const rect = liveCanvas.getBoundingClientRect();
 
             const ratioX = rect.left / width;
@@ -96,13 +119,10 @@ if (liveCanvas && window.html2canvas) {
             let w = ratioW * canvasWidth;
             let h = ratioH * canvasHeight;
 
-            // Première image
             let source = bufferA;
             let destination = bufferB;
 
-            // Générations récursives
             for (let level = 0; level < MAX_LEVELS; level++) {
-
                 const destinationContext =
                     destination === bufferA ? contextA : contextB;
 
@@ -112,10 +132,8 @@ if (liveCanvas && window.html2canvas) {
                     canvasHeight
                 );
 
-                // Copier l'image précédente
                 destinationContext.drawImage(source, 0, 0);
 
-                // Réinsérer cette image dans la miniature
                 destinationContext.drawImage(
                     source,
                     0, 0,
@@ -124,13 +142,11 @@ if (liveCanvas && window.html2canvas) {
                     x, y, w, h
                 );
 
-                // Position du niveau suivant
                 const nextX = x + ratioX * w;
                 const nextY = y + ratioY * h;
                 const nextW = w * ratioW;
                 const nextH = h * ratioH;
 
-                // Échanger les tampons
                 const temp = source;
                 source = destination;
                 destination = temp;
@@ -141,28 +157,25 @@ if (liveCanvas && window.html2canvas) {
                 h = nextH;
             }
 
-            // Dimensionner le canvas visible AVANT de dessiner
-            liveCanvas.width = canvasWidth;
-            liveCanvas.height = canvasHeight;
+            if (!isVisible || document.hidden || destroyed) return;
 
-            // Affichage final
-            liveContext.clearRect(
-                0, 0,
-                canvasWidth,
-                canvasHeight
-            );
-
+            liveContext.clearRect(0, 0, canvasWidth, canvasHeight);
             liveContext.drawImage(source, 0, 0);
 
         } catch (error) {
-            console.error("Erreur de capture :", error);
+            console.error("Erreur de capture optimisée :", error);
         } finally {
             capturing = false;
         }
     }
 
     function schedulePreview() {
-        if (previewTimer) return;
+        if (
+            previewTimer ||
+            !isVisible ||
+            document.hidden ||
+            destroyed
+        ) return;
 
         previewTimer = setTimeout(() => {
             previewTimer = null;
@@ -170,13 +183,61 @@ if (liveCanvas && window.html2canvas) {
         }, 30);
     }
 
+    function startPreview() {
+        if (destroyed || !isVisible || document.hidden) return;
+
+        schedulePreview();
+    }
+
+    function stopPreview() {
+        if (previewTimer !== null) {
+            clearTimeout(previewTimer);
+            previewTimer = null;
+        }
+    }
+
+    // Détecte l'entrée et la sortie de la carte du viewport.
+    const visibilityObserver = new IntersectionObserver(entries => {
+        const entry = entries[0];
+        isVisible = entry.isIntersecting && entry.intersectionRatio > 0;
+
+        if (isVisible && !document.hidden) {
+            startPreview();
+        } else {
+            stopPreview();
+        }
+    }, {
+        threshold: 0
+    });
+
+    visibilityObserver.observe(liveCanvas);
+
     window.addEventListener("scroll", schedulePreview, {
         passive: true
     });
 
     window.addEventListener("resize", schedulePreview);
 
-    setInterval(schedulePreview, 100);
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            stopPreview();
+        } else if (isVisible) {
+            startPreview();
+        }
+    });
 
-    updateLivePreview();
+    // Rafraîchissement uniquement si la carte est visible.
+    const refreshInterval = setInterval(() => {
+        if (isVisible && !document.hidden) {
+            schedulePreview();
+        }
+    }, REFRESH_RATE);
+
+    // Nettoyage si le script est retiré de la page.
+    window.addEventListener("pagehide", () => {
+        destroyed = true;
+        stopPreview();
+        clearInterval(refreshInterval);
+        visibilityObserver.disconnect();
+    }, { once: true });
 }

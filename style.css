@@ -1056,26 +1056,7 @@ footer > a:last-child {
     background: #e5ff9f;
 }
 
-.contactorb {
-    position: absolute;
-    top: 20%;
-    right: 5%;
-    width: 340px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(
-        circle at 32% 25%,
-        #e7f3ff,
-        #8099a7 13%,
-        #304653 40%,
-        #101820 72%
-    );
-    box-shadow:
-        inset -25px -30px 50px #000b,
-        0 0 100px #719fc322;
-    opacity: 0.6;
-    animation: float 8s ease-in-out infinite;
-}
+
 
 /* 12. PIED DE PAGE */
 footer {
@@ -1434,13 +1415,6 @@ footer > a:last-child:hover {
         font-size: 59px;
     }
 
-    .contactorb {
-        top: 52%;
-        right: -20%;
-        width: 240px;
-        opacity: 0.35;
-    }
-
     footer {
         flex-wrap: wrap;
         padding: 25px 7vw;
@@ -1656,3 +1630,31 @@ footer > a:last-child:hover {
   object-fit: fill;
 }
 
+
+
+
+/* =========================================================
+   THREE.JS — BLACK HOLE HERO
+   ========================================================= */
+
+.contactorb {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    background: transparent;
+}
+
+#blackhole-scene canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+@media (max-width: 640px) {
+    .contactorb {
+        opacity: 0.65;
+    }
+}
