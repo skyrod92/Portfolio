@@ -199,26 +199,35 @@
                         </div>
                         <p class="label">MANIPULATION 3D</p>
                         <h3>Modélisation &amp; Calcul spatial</h3>
-                        <p>Génération procédurale de terrain avec partition de chunks par Ternary Geometry&nbsp; Clipmaps</p>
+                        <p>
+                            Génération procédurale de terrain avec partition de chunks par Ternary Geometry&nbsp;
+                            Clipmaps
+                        </p>
                     </article>
                     <article class="workcard reveal">
                         <div class="art code">
-                            <div class="terminal">
-                                <small>main.c</small>
-                                <p>while (curiosity) {</p>
-                                <p>　learn();</p>
-                                <p>　build();</p>
-                                <p>　improve();</p>
-                                <p>}</p>
+                            <div id="cmd-preview" class="cmd-window">
+                                <div class="cmd-titlebar">
+                                    <span class="cmd-icon">▰</span>
+                                    <span class="cmd-title">Invite de commandes</span>
+                                    <div class="cmd-controls">
+                                        <span class="cmd-min"></span>
+                                        <span class="cmd-max"></span>
+                                        <span class="cmd-close">×</span>
+                                    </div>
+                                </div>
+
+                                <div class="cmd-screen">
+                                    <pre
+                                        id="cmd-output"><span id="cmd-text"></span><span class="cmd-cursor"></span></pre>
+                                </div>
                             </div>
+
                             <b>03</b>
                         </div>
                         <p class="label">PROGRAMMATION</p>
                         <h3>Code & logique</h3>
-                        <p>
-                            Mets en avant tes programmes, projets d'algorithmique, applications ou expérimentations
-                            Arduino et Unity.
-                        </p>
+                        <p>Application de messagerie en pair-à-pair dans un terminal</p>
                     </article>
                 </div>
                 <p class="note">
@@ -318,5 +327,6 @@
         </footer>
         <script src="script.js"></script>
         <script type="module" src="terrain-preview.js"></script>
+        <script src="cmd-preview.js"></script>
     </body>
 </html>
