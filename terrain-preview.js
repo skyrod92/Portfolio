@@ -12,7 +12,8 @@ if (!container) {
 
     const renderer = new THREE.WebGLRenderer({
         antialias: true,
-        alpha: true
+        alpha: true,
+        preserveDrawingBuffer: true
     });
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -198,8 +199,6 @@ if (!container) {
 
         renderer.render(scene, camera);
     }
-
-    animate();
 
     animate();
 }

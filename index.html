@@ -20,6 +20,8 @@
                 }
             }
         </script>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     </head>
     <body>
         <div class="progress" id="progress"></div>
@@ -178,17 +180,14 @@
                 <div class="workgrid">
                     <article class="workcard reveal">
                         <div class="art web">
-                            <div class="browser">
-                                <small>WEB / INTERFACE</small><strong>Ideas into<br />experiences.</strong><i></i>
+                            <div class="art art-one">
+                                <canvas id="live-screen"></canvas>
                             </div>
                             <b>01</b>
                         </div>
                         <p class="label">DÉVELOPPEMENT WEB</p>
                         <h3>Interfaces web</h3>
-                        <p>
-                            Présente ici tes sites, interfaces ou exercices réalisés en HTML, CSS, JavaScript, React ou
-                            PHP.
-                        </p>
+                        <p>Mon portfolio web (cette page ;)</p>
                     </article>
                     <article class="workcard reveal">
                         <div class="art three">
@@ -328,5 +327,6 @@
         <script src="script.js"></script>
         <script type="module" src="terrain-preview.js"></script>
         <script src="cmd-preview.js"></script>
+        <script src="live-preview.js"></script>
     </body>
 </html>
