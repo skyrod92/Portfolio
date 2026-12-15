@@ -67,6 +67,17 @@ if (cmdText && cmdScreen) {
         closing: 1024
     };
 
+    function waitForKeyPress() {
+        return new Promise((resolve) => {
+            const onKeyDown = (event) => {
+                document.removeEventListener("keydown", onKeyDown);
+                resolve();
+            };
+
+            document.addEventListener("keydown", onKeyDown);
+        });
+    }
+
     async function playAnimation() {
         cmdText.textContent = "";
 
@@ -92,7 +103,7 @@ if (cmdText && cmdScreen) {
                     cmdText.textContent += line.text;
                 }
             } else {
-                    await sleep(180);
+                await sleep(180);
 
                 // Afficher immédiatement la ligne
                 cmdText.textContent += line.text + "\n";
@@ -125,5 +136,12 @@ if (cmdText && cmdScreen) {
         //playAnimation();
     }
 
-    playAnimation();
+    async function loopAnimation() {
+        while (true) {
+            await playAnimation();
+            await waitForKeyPress();
+        }
+    }
+
+    loopAnimation();
 }
